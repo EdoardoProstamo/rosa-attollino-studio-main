@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 220 20% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 16%;
+
+    --primary: 258 32% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --primary-light: 258 40% 94%;
+    --primary-muted: 258 25% 72%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 220 20% 16%;
+
+    --muted: 220 12% 93%;
+    --muted-foreground: 220 12% 48%;
+
+    --accent: 258 30% 92%;
+    --accent-foreground: 258 32% 38%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 258 32% 54%;
+
+    --radius: 0.75rem;
+
+    --hero-gradient: linear-gradient(150deg, hsl(258 35% 96%) 0%, hsl(200 30% 95%) 40%, hsl(40 25% 97%) 100%);
+    --shadow-soft: 0 2px 20px hsl(220 20% 16% / 0.06);
+    --shadow-card: 0 4px 32px hsl(220 20% 16% / 0.08);
+    --shadow-hover: 0 8px 40px hsl(258 32% 54% / 0.14);
+
+    --sidebar-background: 40 20% 98%;
+    --sidebar-foreground: 220 20% 16%;
+    --sidebar-primary: 258 32% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 258 30% 92%;
+    --sidebar-accent-foreground: 258 32% 38%;
+    --sidebar-border: 220 16% 88%;
+    --sidebar-ring: 258 32% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative text-foreground/70 transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: hsl(var(--primary));
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+  .nav-link:hover {
+    color: hsl(var(--primary));
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+  .nav-link.active {
+    color: hsl(var(--primary));
+  }
+  .nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .image-card {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+    filter: brightness(1) contrast(1);
+  }
+  .image-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: hsl(258 32% 20% / 0);
+    transition: background 0.35s ease;
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+  .image-card:hover img,
+  .image-card:focus-visible img {
+    transform: scale(1.03);
+    filter: brightness(1.02) contrast(1.02);
+  }
+  .image-card:hover::after,
+  .image-card:focus-visible::after {
+    background: hsl(258 32% 20% / 0.06);
+  }
+  .image-card:hover,
+  .image-card:focus-visible {
+    box-shadow: var(--shadow-hover);
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-card img {
+      transition: filter 0.35s ease;
+    }
+    .image-card:hover img {
+      transform: none;
+    }
+  }
+
+  .service-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: hsl(var(--primary) / 0.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card:hover {
+      transform: none;
+    }
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium tracking-wide transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 12px hsl(var(--primary) / 0.25);
+  }
+  .btn-primary:hover {
+    background: hsl(258 32% 46%);
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium tracking-wide transition-all duration-200;
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary) / 0.4);
+  }
+  .btn-outline:hover {
+    background: hsl(var(--accent));
+    border-color: hsl(var(--primary) / 0.6);
+    transform: translateY(-1px);
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--primary));
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: hsl(var(--primary));
+  }
+
+  .faq-item {
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.25rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    transition: color 0.2s ease;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary:hover {
+    color: hsl(var(--primary));
+  }
+  .faq-item .faq-icon {
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    color: hsl(var(--primary));
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-content {
+    padding-bottom: 1.25rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.75;
+    animation: faq-open 0.25s ease-out;
+  }
+
+  @keyframes faq-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes faq-open {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+
+  .header-scrolled {
+    background: hsl(0 0% 100% / 0.95) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px hsl(220 20% 16% / 0.08) !important;
+  }
+
+  .star-filled {
+    color: hsl(42 90% 58%);
+  }
+
+  .footer-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) * 1.5);
+    box-shadow: var(--shadow-card);
+  }
+
+  .legal-content h2 {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: hsl(var(--foreground));
+  }
+  .legal-content h3 {
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal-content p {
+    margin-bottom: 1rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .legal-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .legal-content li {
+    margin-bottom: 0.35rem;
+  }
+  .legal-content a {
+    color: hsl(var(--primary));
+    text-decoration: underline;
+  }
+}
